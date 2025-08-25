@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>{{ 'New Event' if mode=='new' else 'Edit Event' }}</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.title.label }} {{ form.title(class="form-control") }}</div>
+    <div class="mb-3">{{ form.description.label }} {{ form.description(class="form-control", rows=4) }}</div>
+    <div class="mb-3">{{ form.date.label }} {{ form.date(class="form-control") }}</div>
+    <div class="mb-3">{{ form.venue.label }} {{ form.venue(class="form-control") }}</div>
+    <div class="mb-3">{{ form.rules.label }} {{ form.rules(class="form-control", rows=3) }}</div>
+    <div class="mb-3">{{ form.fees.label }} {{ form.fees(class="form-control") }}</div>
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+{% endblock %}
